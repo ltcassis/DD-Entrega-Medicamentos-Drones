@@ -1,0 +1,33 @@
+# Ambiente e credenciais: nunca versionar
+**/.env
+**/.env.*
+!**/.env.example
+*.pem
+*.p12
+*.pfx
+*.key
+
+# Node/Vite
+**/node_modules/
+**/dist/
+**/dist-ssr/
+**/coverage/
+**/.cache/
+**/*.log
+
+# Banco de dados e dados pessoais
+*.dump
+*.backup
+*.bak
+*.sqlite
+*.sqlite3
+*.db
+*.pgpass
+
+# Artefatos locais
+*.rar
+*.zip
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
