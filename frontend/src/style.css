@@ -1,0 +1,464 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+
+  color: #111111;
+  background: #f3f3f3;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #f3f3f3;
+  color: #111111;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* LOGIN */
+
+.pagina-login {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(190, 0, 0, 0.16),
+      transparent 30%
+    ),
+    linear-gradient(
+      135deg,
+      #0d0d0d 0%,
+      #1a1a1a 55%,
+      #2c2c2c 100%
+    );
+}
+
+.card-login {
+  width: 100%;
+  max-width: 440px;
+  padding: 40px;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.3);
+}
+
+.marca-login {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.icone-drone {
+  width: 62px;
+  height: 62px;
+  margin: 0 auto 14px;
+  border-radius: 16px;
+  background: #c40000;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.marca-login h1 {
+  margin: 0;
+  color: #111111;
+  font-size: 30px;
+}
+
+.marca-login p {
+  margin: 8px 0 0;
+  color: #6b6b6b;
+  line-height: 1.5;
+}
+
+.card-login form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card-login label {
+  font-weight: 600;
+  color: #242424;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 12px 13px;
+  border: 1px solid #cfcfcf;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #111111;
+  transition: 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #c40000;
+  box-shadow: 0 0 0 3px rgba(196, 0, 0, 0.1);
+}
+
+textarea {
+  min-height: 95px;
+  resize: vertical;
+}
+
+/* BOTÕES */
+
+.botao-principal,
+.card-login button {
+  border: none;
+  border-radius: 9px;
+  padding: 12px 18px;
+  background: #c40000;
+  color: #ffffff;
+  font-weight: 700;
+  transition: 0.2s;
+}
+
+.botao-principal:hover,
+.card-login button:hover {
+  background: #9f0000;
+}
+
+.botao-secundario {
+  border: 1px solid #cfcfcf;
+  border-radius: 8px;
+  padding: 9px 14px;
+  background: #ffffff;
+  color: #1b1b1b;
+}
+
+.botao-secundario:hover {
+  background: #eeeeee;
+}
+
+.botao-perigo {
+  border: none;
+  border-radius: 7px;
+  padding: 8px 12px;
+  background: #1e1e1e;
+  color: #ffffff;
+  margin-left: 6px;
+}
+
+.botao-perigo:hover {
+  background: #000000;
+}
+
+/* MENSAGENS */
+
+.mensagem {
+  margin-bottom: 20px;
+  padding: 12px 14px;
+  border-left: 4px solid #c40000;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #222222;
+}
+
+.mensagem-erro {
+  padding: 10px 12px;
+  border-radius: 7px;
+  background: #ffe5e5;
+  color: #9e0000;
+  font-weight: 600;
+}
+
+/* TOPO */
+
+.topo {
+  min-height: 70px;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #111111;
+  color: #ffffff;
+  border-bottom: 4px solid #c40000;
+}
+
+.topo strong {
+  font-size: 24px;
+  letter-spacing: 0.2px;
+}
+
+.titulo-painel {
+  margin-left: 24px;
+  color: #bcbcbc;
+  font-size: 14px;
+}
+
+.usuario-topo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.usuario-topo .botao-secundario {
+  background: transparent;
+  border-color: #505050;
+  color: #ffffff;
+}
+
+.usuario-topo .botao-secundario:hover {
+  background: #262626;
+}
+
+/* LAYOUT */
+
+.layout {
+  min-height: calc(100vh - 70px);
+  display: grid;
+  grid-template-columns: 235px 1fr;
+}
+
+.menu-lateral {
+  padding: 22px 14px;
+  background: #1b1b1b;
+  border-right: 1px solid #303030;
+}
+
+.menu-lateral button {
+  width: 100%;
+  margin-bottom: 6px;
+  padding: 12px 14px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #d8d8d8;
+  text-align: left;
+  transition: 0.2s;
+}
+
+.menu-lateral button:hover {
+  background: #2b2b2b;
+  color: #ffffff;
+  border-left: 3px solid #c40000;
+}
+
+.conteudo {
+  padding: 32px;
+  overflow-x: auto;
+}
+
+.conteudo h1 {
+  margin-top: 0;
+  margin-bottom: 8px;
+  color: #111111;
+}
+
+.conteudo h2,
+.conteudo h3 {
+  color: #1a1a1a;
+}
+
+/* RESUMO */
+
+.cards-resumo {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(180px, 1fr));
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.card-resumo {
+  padding: 24px;
+  border: 1px solid #dddddd;
+  border-top: 4px solid #c40000;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.05);
+}
+
+.card-resumo strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 32px;
+  color: #c40000;
+}
+
+.card-resumo span {
+  color: #666666;
+}
+
+/* FORMULÁRIOS */
+
+.formulario {
+  max-width: 650px;
+  margin-bottom: 30px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 1px solid #dddddd;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.04);
+}
+
+/* TABELAS */
+
+.tabela-container {
+  overflow-x: auto;
+  border: 1px solid #dddddd;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 14px;
+  border-bottom: 1px solid #e6e6e6;
+  text-align: left;
+}
+
+th {
+  background: #1b1b1b;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+tbody tr:hover {
+  background: #f7f7f7;
+}
+
+/* CARDS DE LISTAGEM */
+
+.cards-lista {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.card-item {
+  padding: 20px;
+  border: 1px solid #dddddd;
+  border-left: 4px solid #c40000;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.04);
+}
+
+.card-item h3 {
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.card-item p {
+  color: #555555;
+}
+
+/* STATUS */
+
+.status {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.status.PENDENTE {
+  background: #e8e8e8;
+  color: #555555;
+}
+
+.status.APROVADA {
+  background: #111111;
+  color: #ffffff;
+}
+
+.status.REJEITADA {
+  background: #c40000;
+  color: #ffffff;
+}
+
+/* RESPONSIVO */
+
+@media (max-width: 800px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-lateral {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    border-right: none;
+    border-bottom: 1px solid #303030;
+  }
+
+  .menu-lateral button {
+    width: auto;
+    min-width: max-content;
+    margin-bottom: 0;
+  }
+
+  .topo {
+    padding: 14px 18px;
+  }
+
+  .titulo-painel {
+    display: none;
+  }
+
+  .usuario-topo span {
+    display: none;
+  }
+
+  .conteudo {
+    padding: 20px;
+  }
+
+  .card-login {
+    padding: 28px 22px;
+  }
+}
