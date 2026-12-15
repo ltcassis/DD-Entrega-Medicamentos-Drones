@@ -1,58 +1,85 @@
 # DD — Sistema de Agendamento e Acompanhamento de Entregas de Medicamentos por Drones
 
-Protótipo acadêmico de software para organizar propostas de entrega de medicamentos a pacientes com mobilidade reduzida. O projeto **não realiza voos**, não possui telemetria de drone e não emite autorizações aeronáuticas.
+**Trabalho de Conclusão de Curso — Tecnologia em Análise e Desenvolvimento de Sistemas**  
+**Instituto Federal de Educação, Ciência e Tecnologia de São Paulo (IFSP)**
+
+O **DD** é um protótipo de aplicação web voltado ao planejamento e ao acompanhamento de entregas de medicamentos destinadas a pessoas com mobilidade reduzida. O sistema organiza o cadastro de pacientes, o agendamento, a confirmação de recebimento, o planejamento estimado de rotas e a gestão operacional dos drones.
+
+> **Escopo:** simulação acadêmica de processos logísticos. O software não pilota aeronaves, não coleta telemetria em tempo real e não emite autorizações aeronáuticas.
 
 ## Funcionalidades
 
-- Autenticação JWT e perfis **operador** e **paciente**.
-- Cadastro de pacientes com consulta de CEP, número informado manualmente e gerenciamento de localização.
-- Agendamento, confirmação de recebimento, solicitação de reagendamento e acompanhamento de entregas.
-- Planejamento de trajetos com distância estimada por Haversine e tempo simulado.
-- Consulta de disponibilidade, consumo estimado, reserva e histórico de bateria dos drones.
-- Registro de decisões operacionais e histórico de notificações por e-mail (SMTP opcional).
+- Autenticação com JWT e controle de acesso por perfis de operador e paciente.
+- Cadastro de pacientes, consulta de CEP e indicação do número do imóvel.
+- Criação, confirmação e reagendamento de propostas de entrega.
+- Controle de solicitações, medicamentos, drones e estados das entregas.
+- Planejamento de trajetos com estimativa de distância e tempo de deslocamento.
+- Verificação de disponibilidade e autonomia estimada dos drones.
+- Registro de leituras de bateria, recargas e descontos estimados após entregas.
+- Histórico de aprovações e registros de notificações por e-mail.
 
 ## Tecnologias
 
-- **Frontend:** React, TypeScript e Vite.
-- **Backend:** Node.js, Express e JWT.
-- **Banco:** PostgreSQL.
+| Camada | Tecnologias |
+| --- | --- |
+| Interface | React, TypeScript e Vite |
+| Servidor | Node.js e Express |
+| Banco de dados | PostgreSQL |
+| Autenticação | JWT |
+| E-mail | Nodemailer / SMTP configurável |
 
-## Como executar no Windows
+## Estrutura do repositório
 
-1. Instale Node.js e PostgreSQL; crie um banco local e aplique as migrações em `backend/migracoes/`. Consulte `ENTREGA_FINAL_LEIA_AQUI.md` antes de usar um banco já existente.
-2. Copie `backend/.env.example` para `backend/.env` e preencha os valores locais. **Nunca publique o `.env` nem compartilhe senhas.**
-3. Em um terminal, execute:
+```text
+DD-Entrega-Medicamentos-Drones/
+├── backend/
+│   ├── migracoes/
+│   ├── routes/
+│   ├── middlewares/
+│   ├── services/
+│   └── scripts/
+├── frontend/
+│   ├── public/
+│   └── src/
+├── docs/
+│   ├── INSTALACAO.md
+│   ├── ESPECIFICACAO_TECNICA.md
+│   └── VALIDACAO.md
+└── README.md
+```
+
+## Execução local
+
+**Pré-requisitos:** Node.js, npm e PostgreSQL.
+
+1. Configure o banco de dados e as variáveis de ambiente conforme a [documentação de instalação](docs/INSTALACAO.md).
+2. Em um terminal, inicie o backend:
 
    ```powershell
    cd backend
-   npm.cmd install
-   npm.cmd run diagnostico
-   npm.cmd start
+   npm install
+   npm run diagnostico
+   npm start
    ```
 
-4. Em outro terminal:
+3. Em outro terminal, inicie a interface:
 
    ```powershell
    cd frontend
-   npm.cmd install
-   npm.cmd run dev
+   npm install
+   npm run dev
    ```
 
-5. Acesse `http://localhost:5173/`. O backend usa `http://localhost:3000/`.
-
-## Testes e demonstração
-
-Leia `docs/TESTE_FINAL_DO_SISTEMA.md` para conferir autenticação, agendamentos, rotas, bateria, histórico e notificações. Não utilize endereços ou dados pessoais de pacientes reais em serviços públicos de geocodificação.
-
-## Limites do protótipo
-
-Distância e autonomia são estimativas baseadas em hipóteses configuradas e não substituem aferições, planos operacionais ou autorizações reais. A utilização de SMTP exige credenciais locais.
+4. A interface de desenvolvimento estará disponível em `http://localhost:5173`, e a API em `http://localhost:3000` (salvo alteração das configurações).
 
 ## Documentação
 
-- [Guia de instalação](ENTREGA_FINAL_LEIA_AQUI.md)
-- [Roteiro de testes](docs/TESTE_FINAL_DO_SISTEMA.md)
-- [Demonstração](docs/ROTEIRO_DEMONSTRACAO.md)
-- [Fundamentação e limitações](docs/FUNDAMENTACAO_E_LIMITACOES.md)
+- [Instalação e configuração](docs/INSTALACAO.md)
+- [Especificação técnica e limitações](docs/ESPECIFICACAO_TECNICA.md)
+- [Procedimentos de validação](docs/VALIDACAO.md)
 
-**Projeto de conclusão de curso — Análise e Desenvolvimento de Sistemas.**
+## Observações técnicas
+
+As estimativas de rota e bateria utilizam parâmetros ilustrativos e não substituem a validação física do equipamento nem o planejamento de voo. A confirmação de recebimento pelo paciente representa uma decisão administrativa no sistema, não uma autorização de operação aérea. O envio de e-mails depende de configuração SMTP local.
+
+**Privacidade e segurança:** credenciais, dados de pacientes reais e arquivos locais do PostgreSQL não integram o repositório. Utilize dados fictícios nos testes.
